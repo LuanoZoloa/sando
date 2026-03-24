@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sando Gimnasio – Necochea</title>
+  <meta name="description" content="Sando Gimnasio – Musculación, Funcional y más. Todo lo que necesitás para entrenar, en un solo lugar. Necochea." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────── */
+    :root {
+      --lima:     #9BC53D;   /* lima del logo "DO"  */
+      --lima-d:   #7EA82F;   /* lima oscuro hover   */
+      --lima-pale:#f2f8e6;   /* lima muy suave bg   */
+      --gray:     #5A5A5A;   /* gris "SAN"          */
+      --gray-d:   #2b2b2b;   /* texto oscuro        */
+      --gray-l:   #9a9a9a;   /* texto secundario    */
+      --bg:       #ffffff;
+      --surface:  #f7f9f3;
+      --card:     #ffffff;
+      --border:   #e6edd8;
+      --wa:       #25D366;
+      --radius:   16px;
+      --radius-sm:10px;
+      --transition: .22s cubic-bezier(.4,0,.2,1);
+      --font-head: 'Bebas Neue', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    /* ─── RESET ──────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--gray-d);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ─── ANIMATIONS ─────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { opacity: 0; animation: fadeUp .55s ease forwards; }
+    .d1 { animation-delay: .08s; }
+    .d2 { animation-delay: .18s; }
+    .d3 { animation-delay: .28s; }
+    .d4 { animation-delay: .40s; }
+
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: .35; transform: scale(.6); }
+    }
+
+    /* ─── LAYOUT ─────────────────────────────────────── */
+    .container { max-width: 520px; margin: 0 auto; padding: 0 20px; }
+    section    { padding: 56px 0; }
+
+    /* ─── HEADER ─────────────────────────────────────── */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    header .container {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 13px; padding-bottom: 13px;
+    }
+    .logo {
+      font-family: var(--font-head);
+      font-size: 1.6rem;
+      letter-spacing: .05em;
+      line-height: 1;
+    }
+    .logo-san { color: var(--gray); }
+    .logo-do  { color: var(--lima); }
+
+    .nav-wa {
+      display: flex; align-items: center; gap: 7px;
+      background: var(--wa); color: #fff;
+      font-weight: 600; font-size: .82rem;
+      padding: 9px 16px; border-radius: 100px;
+      transition: opacity var(--transition);
+    }
+    .nav-wa:hover { opacity: .88; }
+
+    /* ─── HERO ───────────────────────────────────────── */
+    #hero {
+      padding-top: 64px; padding-bottom: 60px;
+      text-align: center;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; top: -60px; left: 50%;
+      transform: translateX(-50%);
+      width: 480px; height: 480px;
+      background: radial-gradient(circle, rgba(155,197,61,.2) 0%, transparent 68%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(155,197,61,.12);
+      border: 1px solid rgba(155,197,61,.4);
+      color: var(--lima-d);
+      font-size: .76rem; font-weight: 600;
+      letter-spacing: .09em; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 100px;
+      margin-bottom: 22px;
+    }
+    .hero-badge-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--lima); display: inline-block;
+      animation: pulse 2s infinite;
+    }
+    .hero-logo-big {
+      font-family: var(--font-head);
+      font-size: clamp(4rem, 17vw, 6.5rem);
+      letter-spacing: .04em; line-height: 1;
+      margin-bottom: 6px;
+    }
+    .hero-logo-big .san { color: var(--gray); }
+    .hero-logo-big .do  { color: var(--lima); }
+    .hero-sub-label {
+      font-size: .78rem; font-weight: 600;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--gray-l); margin-bottom: 20px;
+    }
+    .hero-sub {
+      font-size: 1.05rem; color: var(--gray);
+      max-width: 300px; margin: 0 auto 36px;
+      line-height: 1.55;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--lima); color: #fff;
+      font-family: var(--font-body); font-weight: 700; font-size: 1.05rem;
+      padding: 18px 32px; border-radius: 100px; border: none; cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+      box-shadow: 0 4px 20px rgba(155,197,61,.35);
+    }
+    .btn-primary:hover {
+      background: var(--lima-d); transform: translateY(-2px);
+      box-shadow: 0 8px 26px rgba(155,197,61,.4);
+    }
+    .hero-micro {
+      margin-top: 14px; font-size: .82rem; color: var(--gray-l);
+    }
+    .hero-micro::before { content: '✓ '; color: var(--lima); font-weight: 700; }
+
+    /* ─── QUICK ACCESS ───────────────────────────────── */
+    #quick { padding-top: 44px; padding-bottom: 44px; }
+    .quick-label {
+      font-size: .72rem; font-weight: 600; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--gray-l);
+      text-align: center; margin-bottom: 16px;
+    }
+    .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .quick-card {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 11px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 14px; min-height: 116px;
+      cursor: pointer; color: var(--gray-d);
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+      box-shadow: 0 1px 8px rgba(0,0,0,.05);
+    }
+    .quick-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--lima);
+      box-shadow: 0 6px 20px rgba(155,197,61,.18);
+    }
+    .quick-card.wa-card { border-color: rgba(37,211,102,.3); }
+    .quick-card.wa-card:hover {
+      border-color: var(--wa);
+      box-shadow: 0 6px 20px rgba(37,211,102,.2);
+    }
+    .quick-icon {
+      width: 46px; height: 46px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--lima-pale);
+    }
+    .quick-card.wa-card .quick-icon { background: rgba(37,211,102,.1); }
+    .quick-text { font-weight: 600; font-size: .92rem; text-align: center; }
+
+    /* ─── SHARED ─────────────────────────────────────── */
+    .section-label {
+      font-size: .72rem; font-weight: 600; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--lima-d); margin-bottom: 10px;
+    }
+    .divider {
+      width: 38px; height: 3px; background: var(--lima);
+      border-radius: 2px; margin-bottom: 18px;
+    }
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 9vw, 2.9rem);
+      letter-spacing: .04em; line-height: 1.06;
+      margin-bottom: 16px; color: var(--gray-d);
+    }
+    .section-body { color: var(--gray); font-size: .97rem; line-height: 1.72; }
+
+    /* ─── ABOUT ──────────────────────────────────────── */
+    #about {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .about-pills { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
+    .pill {
+      display: flex; align-items: center; gap: 7px;
+      background: rgba(155,197,61,.1);
+      border: 1px solid rgba(155,197,61,.3);
+      color: var(--lima-d); font-size: .82rem; font-weight: 600;
+      padding: 8px 14px; border-radius: 100px;
+    }
+
+    /* ─── SERVICES ───────────────────────────────────── */
+    .services-list { display: flex; flex-direction: column; gap: 10px; margin-top: 26px; }
+    .service-item {
+      display: flex; align-items: center; gap: 15px;
+      background: var(--card); border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm); padding: 18px 20px;
+      box-shadow: 0 1px 6px rgba(0,0,0,.04);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .service-item:hover {
+      border-color: var(--lima);
+      box-shadow: 0 4px 14px rgba(155,197,61,.15);
+    }
+    .service-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--lima); flex-shrink: 0; }
+    .service-name { font-weight: 600; font-size: .96rem; }
+    .service-desc { font-size: .82rem; color: var(--gray-l); margin-top: 2px; }
+
+    /* ─── PLANES ─────────────────────────────────────── */
+    #planes {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .planes-cta {
+      display: block; width: 100%; text-align: center;
+      background: transparent; border: 2px solid var(--lima);
+      color: var(--lima-d); font-family: var(--font-body);
+      font-weight: 700; font-size: 1rem;
+      padding: 17px; border-radius: 100px; cursor: pointer;
+      margin-top: 24px;
+      transition: background var(--transition), color var(--transition);
+    }
+    .planes-cta:hover { background: var(--lima); color: #fff; }
+    .planes-note { font-size: .82rem; color: var(--gray-l); text-align: center; margin-top: 12px; }
+
+    /* ─── HORARIOS ───────────────────────────────────── */
+    .schedule-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .schedule-tab {
+      flex: 1; padding: 9px 12px; border-radius: 100px; cursor: pointer;
+      font-family: var(--font-body); font-size: .84rem; font-weight: 600;
+      border: 1.5px solid var(--border);
+      background: transparent; color: var(--gray);
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+    }
+    .schedule-tab.active { background: var(--lima); color: #fff; border-color: var(--lima); }
+    .schedule-panel { display: none; flex-direction: column; gap: 8px; }
+    .schedule-panel.active { display: flex; }
+    .schedule-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 13px 18px;
+      background: var(--card); border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+    }
+    .schedule-row .day { font-weight: 600; font-size: .93rem; }
+    .schedule-row .hours { font-size: .85rem; color: var(--gray); text-align: right; }
+    .schedule-note { font-size: .82rem; color: var(--gray-l); margin-top: 14px; text-align: center; }
+
+    /* ─── UBICACION ──────────────────────────────────── */
+    #ubicacion {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .map-wrap {
+      width: 100%; border-radius: var(--radius); overflow: hidden;
+      margin-top: 20px; border: 1.5px solid var(--border);
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    }
+    .map-wrap iframe { width: 100%; height: 220px; border: 0; display: block; }
+    .location-info {
+      display: flex; align-items: flex-start; gap: 12px;
+      margin-top: 16px; padding: 16px 18px;
+      background: var(--card); border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+    }
+    .location-text .addr { font-weight: 600; font-size: .94rem; }
+    .location-text .city { font-size: .83rem; color: var(--gray-l); margin-top: 2px; }
+    .btn-maps {
+      display: block; text-align: center; width: 100%;
+      margin-top: 12px; padding: 14px;
+      background: transparent; border: 1.5px solid var(--border);
+      color: var(--gray-d); font-family: var(--font-body);
+      font-weight: 600; font-size: .91rem;
+      border-radius: 100px; cursor: pointer;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .btn-maps:hover { border-color: var(--lima); background: var(--lima-pale); }
+
+    /* ─── FINAL CTA ──────────────────────────────────── */
+    #final-cta {
+      text-align: center; padding: 72px 0;
+      background: var(--gray-d);
+    }
+    .final-title {
+      font-family: var(--font-head);
+      font-size: clamp(3.2rem, 14vw, 5.2rem);
+      letter-spacing: .04em; line-height: 1;
+      margin-bottom: 10px; color: #fff;
+    }
+    .final-title span { color: var(--lima); }
+    .final-sub { color: #8a8a8a; font-size: .95rem; margin-bottom: 32px; }
+    .btn-wa {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      background: var(--wa); color: #fff;
+      font-family: var(--font-body); font-weight: 700; font-size: 1.08rem;
+      padding: 20px 36px; border-radius: 100px; border: none; cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition);
+      width: 100%; max-width: 340px;
+    }
+    .btn-wa:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(37,211,102,.4); }
+    .btn-wa:active { transform: translateY(0); }
+
+    /* ─── FOOTER ─────────────────────────────────────── */
+    footer {
+      background: var(--gray-d); border-top: 1px solid rgba(255,255,255,.07);
+      padding: 26px 0; text-align: center;
+      font-size: .8rem; color: #666;
+    }
+    footer a { color: var(--lima); }
+
+    /* ─── FLOATING WA ────────────────────────────────── */
+    .float-wa {
+      position: fixed; bottom: 22px; right: 18px; z-index: 200;
+      display: flex; align-items: center; gap: 9px;
+      background: var(--wa); color: #fff;
+      font-family: var(--font-body); font-weight: 700; font-size: .88rem;
+      padding: 13px 19px 13px 15px; border-radius: 100px;
+      box-shadow: 0 6px 22px rgba(37,211,102,.45);
+      text-decoration: none;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .float-wa:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(37,211,102,.5); }
+    .float-wa-text { white-space: nowrap; }
+
+    /* ─── SCROLL REVEAL ──────────────────────────────── */
+    .reveal {
+      opacity: 0; transform: translateY(18px);
+      transition: opacity .52s ease, transform .52s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <div class="logo">
+      <span class="logo-san">SAN</span><span class="logo-do">DO</span>
+    </div>
+    <a class="nav-wa"
+       href="https://wa.me/5492262320677?text=Hola%2C+quiero+consultar+por+el+gimnasio"
+       target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.122.554 4.118 1.526 5.847L.057 23.012a1 1 0 001.218 1.23l5.319-1.384A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.89 0-3.663-.51-5.19-1.401l-.364-.214-3.156.821.844-3.071-.232-.376A9.963 9.963 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-badge fade-up">
+      <span class="hero-badge-dot"></span>
+      Abierto ahora
+    </div>
+    <h1 class="hero-logo-big fade-up d1">
+      <span class="san">SAN</span><span class="do">DO</span>
+    </h1>
+    <p class="hero-sub-label fade-up d1">Gimnasio · Necochea 🌊</p>
+    <p class="hero-sub fade-up d2">Todo lo que necesitás para entrenar, en un solo lugar.</p>
+    <a class="btn-primary fade-up d3"
+       href="https://wa.me/5492262320677?text=Hola%2C+quiero+consultar+por+el+gimnasio"
+       target="_blank" rel="noopener">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.122.554 4.118 1.526 5.847L.057 23.012a1 1 0 001.218 1.23l5.319-1.384A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.89 0-3.663-.51-5.19-1.401l-.364-.214-3.156.821.844-3.071-.232-.376A9.963 9.963 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      Escribir por WhatsApp
+    </a>
+    <p class="hero-micro fade-up d4">Respondemos rápido</p>
+  </div>
+</section>
+
+<!-- QUICK ACCESS -->
+<section id="quick">
+  <div class="container reveal">
+    <p class="quick-label">Acceso rápido</p>
+    <div class="quick-grid">
+
+      <a class="quick-card" href="#planes">
+        <div class="quick-icon">
+          <svg width="22" height="22" fill="none" stroke="#9BC53D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>
+          </svg>
+        </div>
+        <span class="quick-text">Ver planes</span>
+      </a>
+
+      <a class="quick-card" href="#horarios">
+        <div class="quick-icon">
+          <svg width="22" height="22" fill="none" stroke="#9BC53D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+          </svg>
+        </div>
+        <span class="quick-text">Ver horarios</span>
+      </a>
+
+      <a class="quick-card" href="#ubicacion">
+        <div class="quick-icon">
+          <svg width="22" height="22" fill="none" stroke="#9BC53D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+        <span class="quick-text">Ubicación</span>
+      </a>
+
+      <a class="quick-card wa-card"
+         href="https://wa.me/5492262320677?text=Hola%2C+quiero+consultar+por+el+gimnasio"
+         target="_blank" rel="noopener">
+        <div class="quick-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#25D366">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.122.554 4.118 1.526 5.847L.057 23.012a1 1 0 001.218 1.23l5.319-1.384A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.89 0-3.663-.51-5.19-1.401l-.364-.214-3.156.821.844-3.071-.232-.376A9.963 9.963 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+          </svg>
+        </div>
+        <span class="quick-text">Contactar</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container reveal">
+    <p class="section-label">Quiénes somos</p>
+    <div class="divider"></div>
+    <h2 class="section-title">Un lugar para<br>entrenar bien</h2>
+    <p class="section-body">
+      En Sando el gimnasio es para todos, no para algunos. Hay profe en todos los turnos, el espacio es cómodo y el ambiente es de buena onda. Seas principiante o estés entrenando hace años, acá encontrás tu lugar, cerca del mar.
+    </p>
+    <div class="about-pills">
+      <span class="pill">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+        Buen ambiente
+      </span>
+      <span class="pill">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+        Profe en todos los turnos
+      </span>
+      <span class="pill">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+        Atención cercana
+      </span>
+      <span class="pill">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+        Frente al mar 🌊
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container reveal">
+    <p class="section-label">Actividades</p>
+    <div class="divider"></div>
+    <h2 class="section-title">Lo que ofrecemos</h2>
+    <div class="services-list">
+      <div class="service-item">
+        <div class="service-dot"></div>
+        <div>
+          <div class="service-name">Musculación</div>
+          <div class="service-desc">Sala completa con rutinas guiadas y personalizadas. Siempre hay un profe.</div>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-dot"></div>
+        <div>
+          <div class="service-name">Funcional</div>
+          <div class="service-desc">Clases grupales de alta intensidad. Energía, movimiento y equipo.</div>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-dot"></div>
+        <div>
+          <div class="service-name">Aeróbico</div>
+          <div class="service-desc">Actividad cardiovascular para todos los niveles y objetivos.</div>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-dot"></div>
+        <div>
+          <div class="service-name">Stretching & Yoga</div>
+          <div class="service-desc">Clases de elongación, posturas y bienestar integral. Los fines de semana.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANES -->
+<section id="planes">
+  <div class="container reveal">
+    <p class="section-label">Precios</p>
+    <div class="divider"></div>
+    <h2 class="section-title">Nuestros planes</h2>
+    <p class="section-body">
+      Los valores se actualizan periódicamente. Escribinos por WhatsApp para conocer los precios actuales y arrancar esta misma semana.
+    </p>
+    <a class="planes-cta"
+       href="https://wa.me/5492262320677?text=Hola%2C+quiero+conocer+los+precios+y+planes+del+gimnasio"
+       target="_blank" rel="noopener">
+      Consultar precios actuales →
+    </a>
+    <p class="planes-note">Sin compromiso. Te respondemos rápido.</p>
+  </div>
+</section>
+
+<!-- HORARIOS -->
+<section id="horarios">
+  <div class="container reveal">
+    <p class="section-label">Horarios</p>
+    <div class="divider"></div>
+    <h2 class="section-title">Cuándo entrenamos</h2>
+
+    <div class="schedule-tabs">
+      <button class="schedule-tab active" onclick="switchTab('invierno', this)">❄️ Invierno</button>
+      <button class="schedule-tab" onclick="switchTab('verano', this)">🌸 Verano</button>
+    </div>
+
+    <div id="tab-invierno" class="schedule-panel active">
+      <div class="schedule-row">
+        <span class="day">Lunes a Viernes</span>
+        <span class="hours">7:00 – 22:00</span>
+      </div>
+      <div class="schedule-row">
+        <span class="day">Sábados</span>
+        <span class="hours">9:00 – 12:00 · 18:00 – 20:00</span>
+      </div>
+      <div class="schedule-row">
+        <span class="day">Domingos</span>
+        <span class="hours">Cerrado</span>
+      </div>
+    </div>
+
+    <div id="tab-verano" class="schedule-panel">
+      <div class="schedule-row">
+        <span class="day">Lunes a Viernes</span>
+        <span class="hours">6:00 – 13:00 · 17:00 – 23:00</span>
+      </div>
+      <div class="schedule-row">
+        <span class="day">Sábados</span>
+        <span class="hours">Consultá horario</span>
+      </div>
+      <div class="schedule-row">
+        <span class="day">Domingos</span>
+        <span class="hours">Cerrado</span>
+      </div>
+    </div>
+
+    <p class="schedule-note">
+      ¿Dudas sobre algún horario especial?
+      <a href="https://wa.me/5492262320677" target="_blank" style="color:var(--lima-d);font-weight:600;">Consultanos</a>.
+    </p>
+  </div>
+</section>
+
+<!-- UBICACION -->
+<section id="ubicacion">
+  <div class="container reveal">
+    <p class="section-label">Dónde estamos</p>
+    <div class="divider"></div>
+    <h2 class="section-title">Ubicación</h2>
+
+    <div class="location-info">
+      <svg width="20" height="20" fill="none" stroke="#9BC53D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" style="flex-shrink:0;margin-top:2px">
+        <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+      </svg>
+      <div class="location-text">
+        <div class="addr">Calle 4 N° 3724</div>
+        <div class="city">Necochea, Buenos Aires · Entre Av. 75 y 77</div>
+      </div>
+    </div>
+
+    <div class="map-wrap">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3168.9!2d-58.7510!3d-38.5618!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9584f5b0000000%3A0x1!2sCalle+4+3724%2C+Necochea%2C+Buenos+Aires%2C+Argentina!5e0!3m2!1ses!2sar!4v1"
+        allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Sando Gimnasio – Calle 4 3724 Necochea">
+      </iframe>
+    </div>
+
+    <a class="btn-maps"
+       href="https://maps.google.com/?q=Calle+4+3724,+Necochea,+Buenos+Aires,+Argentina"
+       target="_blank" rel="noopener">
+      📍 Abrir en Google Maps
+    </a>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="final-cta">
+  <div class="container reveal">
+    <h2 class="final-title">EMPEZÁ<br><span>HOY</span></h2>
+    <p class="final-sub">El primer paso es el más fácil. Escribinos y arrancamos.</p>
+    <a class="btn-wa"
+       href="https://wa.me/5492262320677?text=Hola%2C+quiero+empezar+a+entrenar+en+Sando+Gimnasio"
+       target="_blank" rel="noopener">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.122.554 4.118 1.526 5.847L.057 23.012a1 1 0 001.218 1.23l5.319-1.384A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.89 0-3.663-.51-5.19-1.401l-.364-.214-3.156.821.844-3.071-.232-.376A9.963 9.963 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      Hablar por WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>© 2025 Sando Gimnasio · Calle 4 N° 3724, Necochea</p>
+    <p style="margin-top:6px">
+      <a href="https://www.instagram.com/sandogimnasio/" target="_blank" rel="noopener">@sandogimnasio</a>
+    </p>
+  </div>
+</footer>
+
+<!-- FLOATING WA BUTTON -->
+<a class="float-wa"
+   href="https://wa.me/5492262320677?text=Hola%2C+quiero+consultar+por+el+gimnasio"
+   target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+  <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.122.554 4.118 1.526 5.847L.057 23.012a1 1 0 001.218 1.23l5.319-1.384A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.89 0-3.663-.51-5.19-1.401l-.364-.214-3.156.821.844-3.071-.232-.376A9.963 9.963 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+  <span class="float-wa-text">WhatsApp</span>
+</a>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => io.observe(el));
+
+  // Float button collapses on scroll down
+  let lastY = 0;
+  const floatBtn  = document.querySelector('.float-wa');
+  const floatText = document.querySelector('.float-wa-text');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y > lastY && y > 180) {
+      floatText.style.display = 'none';
+      floatBtn.style.padding = '13px';
+      floatBtn.style.borderRadius = '50%';
+    } else {
+      floatText.style.display = '';
+      floatBtn.style.padding = '';
+      floatBtn.style.borderRadius = '';
+    }
+    lastY = y;
+  }, { passive: true });
+
+  // Schedule tabs
+  function switchTab(name, btn) {
+    document.querySelectorAll('.schedule-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.schedule-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
